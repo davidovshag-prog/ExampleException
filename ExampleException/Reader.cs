@@ -29,15 +29,20 @@
             // Якщо немає доступу до файлу
             catch (UnauthorizedAccessException uex)
             {
+                // Перевикидаємо виняток вище
                 throw new UnauthorizedAccessException("Файл неможна читати!", uex);
             }
 
+            // Читаємо всі рядки з файлу
             string[] lines = File.ReadAllLines(_fileName);
 
+            // Перевіряємо чи більше 100 рядків
             if (lines.Length > 100)
             {
+                // Перевикидаємо виняток вище
                 throw new Exception("У файлі більше 100 рядків!");
             }
+            // Виводимо вміст файлу
             Console.WriteLine("Вміст файлу: ");
             foreach (var line in lines)
             {
